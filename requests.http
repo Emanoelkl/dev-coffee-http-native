@@ -1,0 +1,97 @@
+@baseUrl = http://localhost:4000
+
+### 1. GET (listar tudo)
+GET {{baseUrl}}/orders
+
+###
+
+### 2. GET (com query)
+GET {{baseUrl}}/orders?status=cancelado
+
+###
+
+### 3. GET com :id (busca por id)
+GET {{baseUrl}}/orders/1
+
+###
+
+### 4. GET com :id inexistente
+GET {{baseUrl}}/orders/9999
+
+###
+
+### 5. POST (cria uma nova ordem)
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+    "client": "Voce",
+    "item": "cafe com leite"
+}
+
+###
+
+### 6. POST (faltando campo)
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+    "client": "Voce"
+}
+
+###
+
+### 7. POST (JSON invalido)
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+    "client": "Voce",,,,
+}
+
+###
+
+### 8. DELETE (remove ordem por id)
+DELETE {{baseUrl}}/orders/1
+
+###
+
+### 9. DELETE (com id invalido)
+DELETE  {{baseUrl}}/orders/9999
+
+###
+
+### 10. PATCH (atualiza status)
+PATCH {{baseUrl}}/orders/2/status
+Content-Type: application/json
+
+{
+    "status": "pronto"
+}
+
+###
+
+### 11. PATCH (com status maluco)
+PATCH {{baseUrl}}/orders/2/status
+Content-Type: application/json
+
+{
+    "status": "aiaiai uiuiui"
+}
+
+###
+
+### 12. PATCH (com id inexistente)
+PATCH {{baseUrl}}/orders/9999/status
+Content-Type: application/json
+
+{
+    "status": "cancelado"
+}
+
+###
+
+### 13. ANY /*
+GET {{baseUrl}}/
+
+###
